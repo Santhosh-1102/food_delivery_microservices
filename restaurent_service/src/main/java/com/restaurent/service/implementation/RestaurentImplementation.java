@@ -2,6 +2,7 @@ package com.restaurent.service.implementation;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.restaurent.dto.RestaurentDTO;
 import com.restaurent.exception.RestaurentException;
@@ -14,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class RestaurentImplementation implements RestaurentService {
 
     private final RestaurentRepo restaurentRepo;
@@ -25,7 +27,7 @@ public class RestaurentImplementation implements RestaurentService {
         Restaurent restaurent = Restaurent.builder()
                 .name(request.getName())
                 .location(request.getLocation())
-                .open(request.getOpen())
+                .open(Boolean.TRUE.equals(request.getOpen()))
                 .build();
 
         Restaurent saved = restaurentRepo.save(restaurent);
@@ -93,10 +95,12 @@ public class RestaurentImplementation implements RestaurentService {
                 .location(restaurent.getLocation())
                 .open(restaurent.isOpen())
                 .foodItems(
-                        restaurent.getFoodItems()
-                                .stream()
-                                .map(foodItemMapper::toDto)
-                                .toList()
+                        restaurent.getFoodItems() == null
+                                ? List.of()
+                                : restaurent.getFoodItems()
+                                        .stream()
+                                        .map(foodItemMapper::toDto)
+                                        .toList()
                 )
                 .build();
     }

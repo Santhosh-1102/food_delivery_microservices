@@ -12,7 +12,8 @@ public interface FoodItemRepo extends JpaRepository<FoodItem, Integer>{
 
 	boolean existsByNameAndRestaurentId(String name, Integer restaurantId);
 	
-	List<FoodItem> findByRestaurentId(Integer id);
+	List<FoodItem> findByRestaurentIdAndAvailableTrue(Integer restaurentId);
+
 	
 //	@Query("SELECT f FROM FoodItem f WHERE LOWER(f.name) LIKE LOWER(CONCAT('%', :name, '%'))")
 //	List<FoodItem> searchByFoodName(String name);

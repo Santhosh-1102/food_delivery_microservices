@@ -25,7 +25,7 @@ public class FoodItemCotroller {
 	@PostMapping("{restaurentId}")
 	public ResponseEntity<FoodItemDTO> addFoodItemToRestaurent(
 									@PathVariable Integer restaurentId
-									,@RequestBody FoodItemDTO foodItemDTO){
+								    ,@RequestBody FoodItemDTO foodItemDTO){
 		FoodItemDTO foodItemToRestaurent = foodItemService.addFoodItemToRestaurent(restaurentId, foodItemDTO);
 		return new ResponseEntity<FoodItemDTO>(foodItemToRestaurent,HttpStatus.CREATED);
 		

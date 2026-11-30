@@ -10,6 +10,7 @@ import com.restaurent.model.FoodItem;
 
 	    public FoodItemDTO toDto(FoodItem foodItem) {
 	        return FoodItemDTO.builder()
+	                .id(foodItem.getId())
 	                .name(foodItem.getName())
 	                .description(foodItem.getDescription())
 	                .price(foodItem.getPrice())

@@ -1,4 +1,4 @@
-package com.restaurent.model;
+	package com.restaurent.model;
 import jakarta.persistence.*;
 import lombok.*;
 

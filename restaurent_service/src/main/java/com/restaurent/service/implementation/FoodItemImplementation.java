@@ -48,7 +48,7 @@ public class FoodItemImplementation implements FoodItemService{
 	            .name(itemDTO.getName())
 	            .description(itemDTO.getDescription())
 	            .price(itemDTO.getPrice())
-	            .available(itemDTO.getAvailable())
+	            .available(itemDTO.getAvailable() != null ? itemDTO.getAvailable() : true)
 	            .category(itemDTO.getCategory())
 	            .restaurent(restaurent)
 	            .build();
@@ -73,7 +73,7 @@ public class FoodItemImplementation implements FoodItemService{
 	public List<FoodItemDTO> getMenu(Integer id) {
 	
 		Restaurent restaurent = restaurentRepo.findById(id).orElseThrow(()->new RestaurentException("Restaurent Id is not present"+id));
-		List<FoodItem> foodItems = foodItemRepo.findByRestaurentId(id);
+		List<FoodItem> foodItems = foodItemRepo.findByRestaurentIdAndAvailableTrue(id);
 		return foodItems.stream()
 				.map(this::mapToResponse)
 				.toList();

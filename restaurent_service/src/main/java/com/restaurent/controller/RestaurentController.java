@@ -40,6 +40,11 @@ public class RestaurentController {
 	}
 
 	
+	@GetMapping
+	public ResponseEntity<List<RestaurentDTO>> getAllRestaurents() {
+	    return ResponseEntity.ok(restaurentService.getAllRestaurents());
+	}
+
 	@GetMapping("{restaurentId}")
 	public ResponseEntity<RestaurentDTO> getRestaurentById(@PathVariable Integer restaurentId) {
 	    return ResponseEntity.ok(
